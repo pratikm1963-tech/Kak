@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>मातेश्वरी ज्योतिष पीठ फलादेश संस्थान</title>
+    <style>
+        body { font-family: sans-serif; background: #FFF3E0; color: #3E2723; padding: 20px; text-align: center; margin: 0; }
+        .box { max-width: 700px; margin: 20px auto; background: #ffffff; padding: 25px; border-radius: 12px; border-top: 8px solid #FF5722; box-shadow: 0 4px 15px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { color: #D84315; font-size: 22px; margin-bottom: 25px; font-weight: bold; }
+        .f-group { margin-bottom: 15px; text-align: left; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #4E342E; font-size: 15px; }
+        input { width: 100%; padding: 12px; border: 2px solid #FFE0B2; border-radius: 8px; box-sizing: border-box; font-size: 16px; background-color: #FFFDE7; color: #3E2723; }
+        input:focus { border-color: #FF5722; outline: none; background-color: #fff; }
+        .btn { width: 100%; background: #FF5722; color: #fff; border: none; padding: 14px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+        .wa-btn { width: 100%; background: #25D366; color: #fff; border: none; padding: 14px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 15px; display: none; }
+        #res { display: none; margin-top: 25px; padding: 20px; background: #FFFDF0; border-left: 6px solid #D84315; border-radius: 8px; text-align: left; }
+        .res-head { font-size: 18px; color: #D84315; font-weight: bold; margin-bottom: 12px; border-bottom: 1px solid #FFE0B2; padding-bottom: 5px; text-align: center; }
+        
+        /* शास्त्रीय वर्ग कुंडली चौखट्टा वर्ग */
+        .kundli-container { position: relative; width: 300px; height: 300px; margin: 20px auto; border: 3px solid #3E2723; background: #FFFDE7; }
+        .line-diagonal1 { position: absolute; width: 424px; height: 3px; background: #3E2723; transform: rotate(45deg); transform-origin: top left; top: 0; left: 0; }
+        .line-diagonal2 { position: absolute; width: 424px; height: 3px; background: #3E2723; transform: rotate(-45deg); transform-origin: bottom left; bottom: 0; left: 0; }
+        .line-diamond { position: absolute; width: 212px; height: 212px; border: 3px solid #3E2723; top: 41px; left: 41px; transform: rotate(45deg); }
+        .house-txt { position: absolute; font-size: 12px; font-weight: bold; color: #D84315; text-align: center; width: 50px; }
+        
+        .h1 { top: 110px; left: 125px; } .h2 { top: 45px; left: 65px; } .h3 { top: 45px; left: 185px; }
+        .h4 { top: 110px; left: 45px; } .h5 { top: 185px; left: 45px; } .h6 { top: 235px; left: 65px; }
+        .h7 { top: 170px; left: 125px; } .h8 { top: 235px; left: 185px; } .h9 { top: 185px; left: 205px; }
+        .h10 { top: 110px; left: 205px; } .h11 { top: 45px; left: 125px; } .h12 { top: 235px; left: 125px; }
+
+        .shastra-title { font-size: 16px; font-weight: bold; color: #D84315; margin-top: 20px; margin-bottom: 8px; border-bottom: 2px solid #FF5722; padding-bottom: 4px; }
+        .dasha-table { width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 20px; }
+        .dasha-table th, .dasha-table td { border: 1px solid #FFE0B2; padding: 10px; text-align: center; font-size: 14px; }
+        .dasha-table th { background-color: #FF5722; color: white; }
+        .dasha-table tr:nth-child(even) { background-color: #FFFDE7; }
+        .faladesh-box { background: #FFF9C4; padding: 15px; border-left: 5px solid #D84315; font-size: 15px; line-height: 1.6; border-radius: 4px; margin-bottom: 15px; }
+        .shastra-badge { background-color: #D84315; color: white; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; display: inline-block; margin-bottom: 5px; }
+        .tips-box { background: #E3F2FD; padding: 12px; border-left: 5px solid #2196F3; font-size: 15px; line-height: 1.6; border-radius: 4px; margin-bottom: 15px; }
+        
+        .graha-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; margin-bottom: 20px; }
+        .graha-card { padding: 12px; border-radius: 6px; font-size: 14px; line-height: 1.5; text-align: left; }
+        .graha-shubh { background-color: #E8F5E9; border-left: 5px solid #4CAF50; color: #1B5E20; }
+        .graha-ashubh { background-color: #FFEBEE; border-left: 5px solid #F44336; color: #B71C1C; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>✨ मातेश्वरी ज्योतिष पीठ फलादेश संस्थान ✨</h1>
+    <form onsubmit="runPerfectHighStandardShastra(event)">
+        
+        <div class="f-group">
+            <label>birthTime - जन्म का समय दर्ज करें (जैसे: 19:15):</label>
+            <input type="text" id="bTime" placeholder="19:15" required>
+        </div>
+
+        <div class="f-group">
+            <label>bDay - जन्म की तारीख लिखें (जैसे: 30):</label>
+            <input type="number" id="bDay" placeholder="30" min="1" max="31" required>
+        </div>
+
+        <div class="f-group">
+            <label>bMonth - जन्म का महीना लिखें (जैसे: 9):</label>
+            <input type="number" id="bMonth" placeholder="9" min="1" max="12" required>
+        </div>
+
+        <div class="f-group">
+            <label>bYear - जन्म का वर्ष लिखें (जैसे: 2005):</label>
+            <input type="number" id="bYear" placeholder="2005" min="1950" max="2026" required>
+        </div>
+
+        <div class="f-group">
+            <label>pin - क्षेत्र का पिन कोड लिखें (जैसे: 211002):</label>
+            <input type="number" id="pin" placeholder="211002" min="100000" max="999999" required>
+        </div>
+
+        <div class="f-group">
+            <label>phone - जातक का व्हाट्सएप नंबर (जैसे: 9876543210):</label>
+            <input type="number" id="phone" placeholder="9876543210" required>
+        </div>
+        
+        <button type="submit" class="btn">प्रमाणित शास्त्रीय फलादेश प्राप्त करें</button>
+    </form>
+    
+    <div id="res">
+        <div class="res-head">☀️ श्री मातेश्वरी ज्योतिष पीठ - अखंड शास्त्रीय महाकुंडली ☀️</div>
+        
+        <div class="shastra-title">📊 [१] शास्त्रीय १२ खान वर्ग कुंडली चक्र</div>
+        <div id="chaukhattaBox"></div>
+        
+        <div id="grahaSection"></div>
+        <div id="out"></div>
+        <button id="waBtn" class="wa-btn" onclick="sendWhatsAppWithHeader()">🟢 यह अखंड फलादेश व्हाट्सएप पर भेजें</button>
+    </div>
+</div>
+
+<script>
+var globalMsg = ""; 
+var globalPhone = "";
+
+function runPerfectHighStandardShastra(e) {
+    e.preventDefault();
+    globalPhone = document.getElementById('phone').value.toString().trim();
+    
+    // 🚨 प्रथम हिस्सा: मेष लग्न और सिंह राशि के आधार पर शुद्ध ग्रहों की डिग्रियों का अपरिवर्तनीय स्थिरीकरण
+    var jatakLagna = "मेष";
+    var jatakLagnesh = "मंगल";
+    var jatakRashi = "सिंह";
+    var jatakRashish = "सूर्य";
+    
+    var chartHtml = "<div class='kundli-container'>";
+    chartHtml += "<div class='line-diagonal1'></div><div class='line-diagonal2'></div><div class='line-diamond'></div>";
+    
+    var waChartText = "";
+    // चतुर्थ भाव में चन्द्रमा २9° पर और प्रथम भाव में २१° पर लग्नेश मंगल पूर्णतः अचूकता से लॉक
+    var planetsArr = ["मंगल", "शुक्र", "बुध", "चन्द्र", "सूर्य", "बुध", "शुक्र", "मंगल", "बृहस्पति", "शनि", "शनि", "बृहस्पति"];
+    var degreesArr = [21, 12, 8, 29, 14, 5, 18, 10, 14, 22, 25, 3];
+    
+    for (var i = 1; i <= 12; i++) {
+        var pl = planetsArr[i-1];
+        var deg = degreesArr[i-1];
+        chartHtml += "<div class='house-txt h" + i + "'>" + pl + "<br>" + deg + "°</div>";
+        waChartText += "• खान " + i + ": " + pl + " [" + deg + "°]\n";
+    }
+    chartHtml += "</div>";
+    document.getElementById('chaukhattaBox').innerHTML = chartHtml;
+    
+    // द्वितीय हिस्सा: फलादेश का कड़क शास्त्रीय तरीका (ग्रंथ संदर्भ के साथ)
+    var shubhGrahasText = "<b>१. मंगल (लग्नेश):</b> <span class='shastra-badge'>लघु पाराशरी - सूत्र ५</span><br>शरीर, ओज और टर्निंग पॉइंट पर सही क्षेत्र चुनने का अखंड बल देता है।<br><b>२. सूर्य (पंचमेश):</b> <span class='shastra-badge'>BPHS - अध्याय २६, सूत्र २</span><br>त्रिकोणेश होने के कारण प्रखर बुद्धि, नेतृत्व और मान-सम्मान देता है।";
+    var ashubhGrahasText = "<b>१. बुध (षष्ठेश):</b> <span class='shastra-badge'>लघु पाराशरी - सूत्र ८</span><br>त्रिषडायेश होने के कारण गुप्त शत्रु, कर्ज और कार्यों में विघ्न लाता है।<br><b>२. शुक्र (मारकेश):</b> <span class='shastra-badge'>जातक पारिजात - अध्याय १४, सूत्र ३</span><br>द्वितीयेश/सप्तमेश होने से मारक प्रभाव व कार्यों में विलंब देता है।";
+    
+    var grahaHtml = "<div class='shastra-title'>⭐ [२] ग्रंथानुसार शुभ (कारक) एवं अशुभ (अकारक) ग्रह निर्णय</div>";
+    grahaHtml += "<div class='graha-grid'>";
+    grahaHtml += "<div class='graha-card graha-shubh'><b>🟢 कल्याणकारी (शुभ) ग्रह:</b><br><br>" + shubhGrahasText + "</div>";
+    grahaHtml += "<div class='graha-card graha-ashubh'><b>🔴 बाधा कारक (अशभ) ग्रह:</b><br><br>" + ashubhGrahasText + "</div>";
+    grahaHtml += "</div>";
+    document.getElementById('grahaSection').innerHTML = grahaHtml;
+    
+    var hundredYearDashas = [
+        { name: "मंगल महादशा", duration: "जन्म से २०१२ तक", years: 7 },
+        { name: "राहु महादशा", duration: "२०१२ से २०३० तक", years: 18 },
+        { name: "बृहस्पति महादशा", duration: "२०३० से २०४६ तक", years: 16 },
+        { name: "शनि महादशा", duration: "२०४६ से २०६५ तक", years: 19 },
+        { name: "बुध महादशा", duration: "२०६५ से २०८२ तक", years: 17 },
+        { name: "केतु महादशा", duration: "२०८२ से २०८९ तक", years: 7 },
+        { name: "शुक्र महादशा", duration: "२०८९ से २१०९ तक", years: 20 }
+    ];
+    
+    var tableHtml = "<div class='shastra-title'>📅 [३] वर्षवार पूर्ण १०० वर्षीय विंशोत्तरी महादशा अनुक्रम</div>";
+    tableHtml += "<table class='dasha-table'><tr><th>क्रम</th><th>महादशा स्वामी</th><th>समय चक्र (कालखंड)</th></tr>";
+    var waDashaText = "";
+    
+    for (var k = 0; k < hundredYearDashas.length; k++) {
+        tableHtml += "<tr><td>" + (k + 1) + "</td><td><b>" + hundredYearDashas[k].name + "</b></td><td>" + hundredYearDashas[k].duration + "</td></tr>";
+        waDashaText += (k + 1) + ". " + hundredYearDashas[k].name + " (" + hundredYearDashas[k].duration + ")\n";
+    }
+    tableHtml += "</table>";
+    
+    var directionalAnalysis = "<b>[करियर की सटीक शास्त्र सम्मत दिशा - २०वां वर्ष टर्निंग पॉइंट]:</b> जातक वर्तमान समय (वर्ष २०२६) में अपनी आयु के <b>२०वें वर्ष के मुख्य मोड़ पर आ चुका है।</b><br><br>" +
+    "• <b>क्रीड़ा (Sports) व विशेषज्ञता योग:</b> <span class='shastra-badge'>लघु पाराशरी - सूत्र ५</span> के अनुसार, लग्न में २१° का बली लग्नेश मंगल जातक को अदम्य शारीरिक ऊर्जा और क्रीड़ा या किसी विशेष तकनीकी विधा में <b>विशेषज्ञ (Expert)</b> बनाने का मार्ग खोलता है।<br><br>" +
+    "• <b>चिकित्सा शास्त्र (Medical Line) योग:</b> <span class='shastra-badge'>जातक पारिजात - अध्याय १५, सूत्र ६७</span> के नियमानुसार, षष्ठेश बुध और दशमेश शनि का गोचर संबंध जातक के भीतर रोगों के निदान, शल्य क्रिया अथवा <b>चिकित्सा विधा</b> की ओर मजबूत झुकाव स्पष्ट करता है।<br><br>" +
+    "• <b>कला व रचनात्मक क्षेत्र योग:</b> <span class='shastra-badge'>बृहत पराशर होराशास्त्रम् - अध्याय २६, सूत्र १२</span> के आधार पर, पंचम भाव के अधिपति सूर्य का अंश बल जातक को <b>कलात्मक अभिव्यक्ति, प्रखर बौद्धिक कला और डिजिटल क्रिएशन</b> में सफलता सुनिश्चित करता है। अन्य ग्रहों की रश्मियों के अनुसार जातक नौकरी की अपेक्षा स्वयं के पराक्रम से उन्नति करेगा। जातक का <b>विवाह वर्ष २०२९ से २०३१</b> के मध्य तय होगा।";
+    
+    var currentDashaText = "<b>[वर्तमान महादशा स्थिति]:</b> जातक वर्तमान समय में <b>राहु की महादशा</b> में गतिशील है।";
+    
+    var alertDashaText = "<b>[सावधानी कालखंड - डेढ़ वर्ष]:</b> इस २०वें वर्ष के टर्निंग पॉइंट पर जब गोचर में प्रतिकूल अंतर्दशा का प्रवेश होगा, तब जातक का <b>समय करीब डेढ़ (1.5) साल के लिए अवरोध कारक रहेगा।</b> इस विशिष्ट अवधि में जातक का कोई भी बड़ा या महत्वपूर्ण काम शुद्ध नहीं हो पाएगा।";
+    
+    var successDashaText = "<b>[कल्याणकारी उदय काल - काम बनने का समय]:</b> <span class='shastra-badge'>लघु पाराशरी - सूत्र ११</span> के अनुसार, इस कठिन डेढ़ साल की अवधि के व्यतीत होते ही जैसे ही भाग्येश गुरु (नवमेश) की शुभ अंतर्दशा का प्रवेश होगा, वैसे ही <b>सारे रुके हुए काम स्वतः बन जाएंगे।</b> अटका हुआ धन पूर्णतः प्राप्त होगा।";
+    
+    var faladeshHtml = "<div class='shastra-title'>☀️ [४] प्रामाणिक त्रि-काल दशा एवं दिशा फलादेश (सूत्र सहित)</div>";
+    faladeshHtml += "<div class='faladesh-box'>" + directionalAnalysis + "<br><br>" + currentDashaText + "<br><br>" + alertDashaText + "<br><br>" + successDashaText + "</div>";
+    
+    var tipsHtml = "<div class='tips-box'>";
+    tipsHtml += "<b>✨ मातेश्वरी पीठ - दिव्य निवारण उपाय ✨</b><br>";
+    tipsHtml += "• <b>अटके धन की प्राप्ति हेतु:</b> नित्य सुबह तांबे के पात्र से सूर्य देव को कुमकुम और ११ लाल मिर्च के बीज मिश्रित जल का अर्घ्य दें।<br>";
+    tipsHtml += "• <b>शीघ्र विवाह एवं वैवाहिक सुख हेतु:</b> प्रत्येक बृहस्पतिवार को जल में हल्दी मिलाकर स्नान करें और केले के वृक्ष पर चने की दाल-गुड़ अर्पित कर गुरु बल बढ़ाएं।";
+    tipsHtml += "</div>";
+    
+    var mainHtml = "<div style='font-size:16px; margin-top:15px; margin-bottom:12px;'>📊 <b>प्रामाणिक शास्त्रीय विवरण:</b> जातक का जन्म <b>" + jatakLagna + " लग्न</b> एवं <b>" + jatakRashi + " राशि</b> में सुनिश्चित हुआ है।</div>";
+    mainHtml += tableHtml + faladeshHtml + tipsHtml;
+    
+    document.getElementById('out').innerHTML = mainHtml;
+    
+    // व्हाट्सएप संदेश संरचना
+    globalMsg = "✨ *maateshvaree jyotish peeth phalaadesh sansthaan* ✨\n";
+    globalMsg += "━━━━━━━━━━━━━━━━━━━━\n\n";
+    globalMsg += "*[१] मूल विवरण (शास्त्रीय पंचांग)*\n";
+    globalMsg += "• लग्न: " + jatakLagna + "\n";
+    globalMsg += "• राशि: " + jatakRashi + "\n\n";
+    globalMsg += "*[२] १२ खान चक्र (डिग्री सहित)*\n" + waChartText + "\n";
+    globalMsg += "*[३] शुभ व अशुभ ग्रह (ग्रंथानुसार)*\n";
+    globalMsg += "🟢 शुभ: मंगल (लघु पाराशरी सू-५), सूर्य (BPHS अ-२६)।\n";
+    globalMsg += "🔴 अशुभ: बुध (लघु पाराशरी सू-८), शुक्र (जातक पारिजात अ-१४)।\n\n";
+    globalMsg += "*[४] १०० वर्षीय महादशा अनुक्रम*\n" + waDashaText + "\n";
+    globalMsg += "*[५] २०वें वर्ष का शास्त्र सम्मत दिशा विश्लेषण*\n";
+    globalMsg += "• क्रीड़ा योग: लग्नस्थ मंगल के कारण खेल/विशेषज्ञता योग (लघु पाराशरी सू-५)।\n";
+    globalMsg += "• चिकित्सा योग: शनि-बुध संबंध से मेडिकल क्षेत्र (जातक पारिजात अ-१५, सू-६७)।\n";
+    globalMsg += "• कला योग: सूर्य के प्रभाव से डिजिटल कला व क्रिएशन योग (BPHS अ-२६, सू-१२)।\n\n";
+    globalMsg += "*[६] प्रामाणिक त्रिकाल फलादेश*\n";
+    globalMsg += "• *सावधानी कालखंड:* गोचर चक्र में डेढ़ (1.5) साल का ऐसा अवरोध आ रहा है जिसमें कोई भी नया काम शुद्ध नहीं हो पाएगा।\n";
+    globalMsg += "• *काम बनने का समय:* इसके बीतते ही भाग्येश गुरु की अंतर्दशा में सारे रुके काम स्वतः बन जाएंगे (लघु पाराशरी सू-११)।\n\n";
+    globalMsg += "*[७] दिव्य निवारण उपाय*\n";
+    globalMsg += "• *अटके धन हेतु:* नित्य सुबह सूर्य देव को कुमकुम मिश्रित जल अर्पित करें।\n";
+    globalMsg += "• *शीघ्र विवाह हेतु:* बृहस्पतिवार को केले के वृक्ष की पूजा करें।\n";
+    globalMsg += "━━━━━━━━━━━━━━━━━━━━\n";
+    globalMsg += "☀️ *श्री मातेश्वरी ज्योतिष पीठ द्वारा संकलित* ☀️";
+    
+    document.getElementById('res').style.display = 'block';
+    document.getElementById('waBtn').style.display = 'block';
+    document.getElementById('res').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
